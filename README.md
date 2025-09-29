@@ -135,10 +135,10 @@ The API will be available at `http://localhost:8000`
 curl -X POST "http://localhost:8000/api/auth/signup" \
   -H "Content-Type: application/json" \
   -d '{
-    "username": "johndoe",
+    "username": username,
     "email": "john@example.com",
-    "password": "SecurePass123",
-    "full_name": "John Doe"
+    "password": password,
+    "full_name": "fullname"
   }'
 ```
 
@@ -147,8 +147,8 @@ curl -X POST "http://localhost:8000/api/auth/signup" \
 curl -X POST "http://localhost:8000/api/auth/login" \
   -H "Content-Type: application/json" \
   -d '{
-    "username": "johndoe",
-    "password": "SecurePass123"
+    "username": addusername,
+    "password": addpassword
   }'
 ```
 
