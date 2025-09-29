@@ -1,14 +1,18 @@
 # test_auth.py
 import pytest
+import os
 from fastapi.testclient import TestClient
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
+
+# Set test database BEFORE importing app
+os.environ["DATABASE_URL"] = "sqlite:///./test.db"
+
 from main import app
 from database import get_db, Base
 from models import User
-import os
 
-# Test database
+# Test database setup
 SQLALCHEMY_DATABASE_URL = "sqlite:///./test.db"
 engine = create_engine(SQLALCHEMY_DATABASE_URL, connect_args={"check_same_thread": False})
 TestingSessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
@@ -27,10 +31,11 @@ client = TestClient(app)
 
 @pytest.fixture(scope="module")
 def setup_database():
+    # Create test database
     Base.metadata.create_all(bind=engine)
     yield
-    Base.metadata.drop_all(bind=engine)
     # Clean up test database
+    Base.metadata.drop_all(bind=engine)
     if os.path.exists("./test.db"):
         os.remove("./test.db")
 
@@ -174,4 +179,4 @@ def test_admin_access(setup_database):
     assert "Manager or admin access required" in response.json()["detail"]
 
 if __name__ == "__main__":
-    pytest.main([__file__])
+    pytest.main([__file__, "-v"])
